@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * FC Online 스카우트 노트 전역 스타일 (Tailwind CSS v4)
+ * 라이트 모드 단일 테마: 딥 피치 그린(#0F4C3A) + 밝은 스카우팅 리포트 캔버스(#F6F8F7)
+ */
+@theme inline {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f6f8f7;
+  --foreground: #111815;
+  --card: #ffffff;
+  --card-foreground: #111815;
+  --popover: #ffffff;
+  --popover-foreground: #111815;
+  --primary: #0f4c3a;
+  --primary-foreground: #ffffff;
+  --secondary: #ecf1ee;
+  --secondary-foreground: #1c2b24;
+  --muted: #eef2f0;
+  --muted-foreground: #52605a;
+  --accent: #e5ede8;
+  --accent-foreground: #0f4c3a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #dde3df;
+  --input: #d2dad5;
+  --ring: #0f4c3a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen;
+  }
+}
+
+/* 선수 카드 이미지 영역의 은은한 피치 사선 텍스처 */
+.pitch-stage {
+  background-color: #eef3f0;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(15, 76, 58, 0.08) 0%, rgba(15, 76, 58, 0) 68%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 76, 58, 0.03) 0px,
+      rgba(15, 76, 58, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* 상세 페이지 대형 선수 스테이지 텍스처 */
+.pitch-stage-hero {
+  background-color: #e9f0ec;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(15, 76, 58, 0.14) 0%, rgba(15, 76, 58, 0.02) 60%, transparent 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, rgba(233, 240, 236, 0.2) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 76, 58, 0.035) 0px,
+      rgba(15, 76, 58, 0.035) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+/* 수치 지표 고정폭 정렬 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
