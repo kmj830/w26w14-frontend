@@ -5,6 +5,7 @@ import type { CreatePlayerRequest, UpdatePlayerRequest } from "@/types/api";
 /** TanStack Query 캐시 키 팩토리 */
 export const playerKeys = {
   all: ["players"] as const,
+  lists: () => ["players", "list"] as const,
   list: (params?: GetPlayersParams) => ["players", "list", params ?? {}] as const,
   detail: (id: string) => ["players", "detail", id] as const,
 };
@@ -59,8 +60,9 @@ export function useDeletePlayer() {
   return useMutation({
     mutationFn: (id: string) => playerApi.deletePlayer(id),
     onSuccess: (_data, deletedId) => {
+      // 삭제 직후 아직 언마운트되지 않은 상세 페이지가 404 재요청하지 않도록 list 키만 무효화한다.
       queryClient.removeQueries({ queryKey: playerKeys.detail(deletedId) });
-      queryClient.invalidateQueries({ queryKey: playerKeys.all });
+      queryClient.invalidateQueries({ queryKey: playerKeys.lists() });
     },
   });
 }
